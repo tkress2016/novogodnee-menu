@@ -1,0 +1,17 @@
+name: site
+on:
+  workflow_dispatch:
+    inputs:
+      runner: {required: true, type: string}
+permissions: {contents: read, pages: write, id-token: write}
+jobs:
+  deploy:
+    runs-on: ${{ inputs.runner }}
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -rf .github
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: .}
+      - id: d
+        uses: actions/deploy-pages@v4
